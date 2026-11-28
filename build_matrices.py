@@ -269,7 +269,8 @@ KIND = {"TU": "2-unitary", "SR": "self R-dual", "SG": "self \u0393-dual",
         "LH": "block-circulant, sequence L",
         "VH": "block-circulant, sequence V"}
 DIR_APP = {"CHM_dL": "A", "CHM_SINKHORN": "B", "CHM_SH": "C",
-           "CHM_kU": "D", "CHM_BC": "E", "CHM_BH_0": "A", "CHM": ""}
+           "CHM_kU": "D", "CHM_BC": "E", "CHM_BH_0": "A", "CHM": "",
+           "CHM_GH": "F"}
 
 
 def from_files():
@@ -319,30 +320,30 @@ def from_files():
     # symmetry flag is not in the name, so it is read from GH_classes.tsv,
     # which gh_report.py writes alongside them.
     sym = {}
-    #tsv = ROOT / "CHM_GH" / "GH_classes.tsv"
-    #if tsv.exists():
-    #    for line in tsv.read_text(encoding="utf-8").splitlines()[1:]:
-    #        c_ = line.split("\t")
-    #        if len(c_) >= 9 and c_[8]:
-    #            sym[c_[8].rsplit(".", 1)[0]] = (c_[5] == "yes", c_[6] == "yes")
+    tsv = ROOT / "CHM_GH" / "GH_classes.tsv"
+    if tsv.exists():
+        for line in tsv.read_text(encoding="utf-8").splitlines()[1:]:
+            c_ = line.split("\t")
+            if len(c_) >= 9 and c_[8]:
+                sym[c_[8].rsplit(".", 1)[0]] = (c_[5] == "yes", c_[6] == "yes")
     # Appendix F stores generators, not matrices: one .gen row fixes H once the
     # group is known (see CHM_GH/GH_expand.m).
-    #for f in sorted((ROOT / "CHM_GH").glob("*.gen")):
-    #    m = re.fullmatch(r"GH_(\d+)_(\d+)_(\d+)_(.+)", f.stem)
-    #    if not m:
-    #        continue
-    #    N, d, lam, grp = m.groups()
-    #    # GH_N_d_L_group__k when two classes share the whole label; the
-    #    # trailing __k disambiguates the file, it is not part of the group.
-    #    grp = re.sub(r"__\d+$", "", grp)
-    #    sy, lat = sym.get(f.stem, (False, False))
-    #    # L: the core is a Latin square of values, i.e. the generator is
-    #    # injective -- no value repeats in any row or column of the core.
-    #    t = "GI" + ("S" if sy else "") + ("L" if lat else "")
-    #    out.append(rec(n=int(N), d=int(d), l=int(lam), t=t, nm=f.stem,
-    #                   s="file", a="F", f=str(f.relative_to(ROOT)),
-    #                   u="CHM_GH/index.html",
-    #                   c="bordered group-developed over " + grp))
+    for f in sorted((ROOT / "CHM_GH").glob("*.gen")):
+        m = re.fullmatch(r"GH_(\d+)_(\d+)_(\d+)_(.+)", f.stem)
+        if not m:
+            continue
+        N, d, lam, grp = m.groups()
+        # GH_N_d_L_group__k when two classes share the whole label; the
+        # trailing __k disambiguates the file, it is not part of the group.
+        grp = re.sub(r"__\d+$", "", grp)
+        sy, lat = sym.get(f.stem, (False, False))
+        # L: the core is a Latin square of values, i.e. the generator is
+        # injective -- no value repeats in any row or column of the core.
+        t = "GI" + ("S" if sy else "") + ("L" if lat else "")
+        out.append(rec(n=int(N), d=int(d), l=int(lam), t=t, nm=f.stem,
+                       s="file", a="F", f=str(f.relative_to(ROOT)),
+                       u="CHM_GH/index.html",
+                       c="bordered group-developed over " + grp))
     return out
 
 
@@ -387,7 +388,7 @@ def main():
         by[r["s"]] = by.get(r["s"], 0) + 1
     print("  orphan .m files  :", len(orphans), "(named X_N_d_L, in no index)")
     print("  Appendix E .data :", sum(1 for r in bc if r["a"] == "E"))
-    # print("  Appendix F .data :", sum(1 for r in bc if r["a"] == "F"))
+    print("  Appendix F .data :", sum(1 for r in bc if r["a"] == "F"))
     print("  by source        :", ", ".join("%s=%d" % kv for kv in sorted(by.items())))
     print("  total            :", len(recs))
 
