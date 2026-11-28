@@ -163,7 +163,7 @@ searchable table. Follow the <i>listed in</i> link for the authoritative entry.<
               F:"family", I:"isolated", U:"multiunitary", C:"block-circulant",
               G:"group-developed", L:"Latin-square core"};
   var SRC  = {cat:"Catalog", A:"App. A", B:"App. B", C:"App. C",
-              D:"App. D", E:"App. E", F:"App. F",
+              D:"App. D", E:"App. E", F:"App. G",
               num:"numerical survey"};
   var BLOB = "https://github.com/matrix-toolbox/chm/blob/main/";
   var $ = function (id) { return document.getElementById(id); };
@@ -307,7 +307,7 @@ searchable table. Follow the <i>listed in</i> link for the authoritative entry.<
       return sub(p);
     }).join("") + tail;
   }
-  // the Appendix F comment names a group, not prose
+  // the Appendix G comment names a group, not prose
   function fmtComment(s) {
     var m = /^(bordered group-developed over )(\S+)$/.exec(s);
     return m ? esc(m[1]) + fmtGroup(m[2]) : fmtText(s);

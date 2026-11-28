@@ -316,7 +316,7 @@ def from_files():
                        s="file", a="E", f=str(f.relative_to(ROOT)),
                        u="CHM_BC/index.html", c=c))
 
-    # Appendix F keeps its matrices as .data too, named GH_N_d_L_group.  The
+    # Appendix G keeps its matrices as .data too, named GH_N_d_L_group.  The
     # symmetry flag is not in the name, so it is read from GH_classes.tsv,
     # which gh_report.py writes alongside them.
     sym = {}
@@ -326,7 +326,7 @@ def from_files():
             c_ = line.split("\t")
             if len(c_) >= 9 and c_[8]:
                 sym[c_[8].rsplit(".", 1)[0]] = (c_[5] == "yes", c_[6] == "yes")
-    # Appendix F stores generators, not matrices: one .gen row fixes H once the
+    # Appendix G stores generators, not matrices: one .gen row fixes H once the
     # group is known (see CHM_GH/GH_expand.m).
     for f in sorted((ROOT / "CHM_GH").glob("*.gen")):
         m = re.fullmatch(r"GH_(\d+)_(\d+)_(\d+)_(.+)", f.stem)
@@ -388,7 +388,7 @@ def main():
         by[r["s"]] = by.get(r["s"], 0) + 1
     print("  orphan .m files  :", len(orphans), "(named X_N_d_L, in no index)")
     print("  Appendix E .data :", sum(1 for r in bc if r["a"] == "E"))
-    print("  Appendix F .data :", sum(1 for r in bc if r["a"] == "F"))
+    print("  Appendix G .data :", sum(1 for r in bc if r["a"] == "F"))
     print("  by source        :", ", ".join("%s=%d" % kv for kv in sorted(by.items())))
     print("  total            :", len(recs))
 
