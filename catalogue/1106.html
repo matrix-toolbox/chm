@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex Hadamard Matrices</title>
+<meta name="author" content="Wojciech Bruzda">
+<meta name="copyright" content="Copyright (c) 2006-2026 Wojciech Bruzda">
+<meta name="keywords" content="complex, hadamard, matrices, matrix, catalog, catalogue, butson">
+<meta name="description" content="Catalog of Complex Hadamard Matrices">
+<meta name="robots" content="index, nofollow">
+<meta name="googlebot" content="index, nofollow, noimageindex">
+<meta name="google" content="notranslate">
+<script src="cdn.js"> </script>
+<div class="container">
+<p id="menu"><a href="../index.html">CATALOG</a> ...</p>
+<hr id="menu-separator">
+
+<h1><a href="https://github.com/matrix-toolbox/chm/blob/main/CHM/A11_star.m" title="CHM/A11_star.m">$A_{11}^{(0)}$</a></h1>
+<hr>
+<p>Let $r  = \sqrt{181}$, $t  = (-5 + i\sqrt{11}) / 6$, $\beta = (-1 - i \sqrt{11}) / 2$ and  $u = (5 - r)/12$ be the admissible root of $12 u^2 - 10 u - 13 = 0$, which comes from the vanishing real Gram determinant of the three unit-circle points $1$, $x$ and $y$.</p>
+
+<p>Then for $v = (r - 3)/12$, $w = (r - 25)/12$, $s = \sqrt{1 - u^2}$, $x = u - i s$, $y = v + i (u v - w)/s$, $c = \beta / (y + 2 + 2x)$, $b = c x$ and $d = c y$
+  
+   
+define  
+
+  $$A  = \textrm{circ}([t, 1, t, t, 1])$$
+  $$B  = \textrm{circ}([d, c, b, b, c])$$</p>
+
+<p>and
+$$
+  A_{11}^{(0)} = \left[\begin{array}{l|r|r}
+      1 &            \vec{1}&  \vec{1}\\
+      \hline
+       \vec{1}^\top &    A &          B\\
+       \hline
+       \vec{1}^\top &    t \bar{B} &  A
+       \end{array}
+       \right]
+$$
+where $\vec{1} = [1,1,1,1,1]$.</p>
+
+<hr>
+
+<p>The matrix was discovered in October 2026 by WB, with the assistance of Claude, during a search for <a href="../CHM_FRACTAL/chm_fractal.html">fractals</a> associated with CHM. The corresponding Octave <a href="https://github.com/matrix-toolbox/chm/blob/main/CHM/A11_star.m">script</a>.</p>
+
+
+
+</div>
